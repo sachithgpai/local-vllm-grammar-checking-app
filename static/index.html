@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Grammar Checker</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Grammar Checker</h1>
+    <div class="mode-toggle" role="radiogroup" aria-label="Correction mode">
+      <button class="mode active" data-mode="grammar" role="radio" aria-checked="true">Grammar only</button>
+      <button class="mode" data-mode="clarity" role="radio" aria-checked="false">Clarity &amp; style</button>
+    </div>
+  </header>
+
+  <main class="panes">
+    <!-- Row 1: raw input -->
+    <section class="pane">
+      <div class="pane-head"><span>Your text</span></div>
+      <textarea id="input" placeholder="Type or paste your text here…" autofocus></textarea>
+      <div class="pane-foot">
+        <span id="char-count" class="muted">0</span>
+        <button id="correct-btn" class="primary push-right">Correct <kbd>⌘⏎</kbd></button>
+      </div>
+    </section>
+
+    <!-- Row 2: edits shown as a diff -->
+    <section class="pane">
+      <div class="pane-head">
+        <span>Changes</span>
+        <span id="status" class="muted push-right"></span>
+      </div>
+      <div id="diff" class="output" data-placeholder="Edits will be highlighted here." aria-live="polite"></div>
+    </section>
+
+    <!-- Row 3: clean corrected text -->
+    <section class="pane">
+      <div class="pane-head">
+        <span>Corrected text</span>
+        <button id="copy-btn" class="ghost push-right" disabled>Copy</button>
+      </div>
+      <div id="clean" class="output" data-placeholder="The cleaned-up text will appear here."></div>
+    </section>
+  </main>
+
+  <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

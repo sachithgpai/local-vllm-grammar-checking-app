@@ -1,0 +1,16 @@
+# Python virtual environment (machine-specific, ~38 MB — recreate from requirements.txt)
+.venv/
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Local environment config (commit .env.example instead; .env may hold real keys later)
+.env
+
+# Runtime artifacts written by start.sh / the servers
+.server.pid
+server.log
+ollama.log
+
+# macOS
+.DS_Store
